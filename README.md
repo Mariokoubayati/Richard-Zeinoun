@@ -11,18 +11,18 @@ The first commit in this repository is the untouched export of published version
 
 To change the menu or text: edit `website/build.py` / `homepage.py`, then run `python3 build.py` inside `website/` (delete the `__pycache__` folder afterwards) and refresh the checksums.
 
-## Free hosting (Cloudflare Pages)
+## Free hosting (Cloudflare)
 
-Cloudflare Pages is free, allows commercial sites, and has no bandwidth cap. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, pick this repository, then set:
+Cloudflare's free plan allows commercial sites and has no bandwidth cap. `wrangler.jsonc` tells Cloudflare to serve `website/dist` as-is.
+
+In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, pick this repository, then set:
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
 | Build command | *(leave empty)* |
-| Build output directory | `website/dist` |
+| Deploy command | `npx wrangler deploy` (the default) |
 
-Each push to `main` redeploys. The site goes live at `<project>.pages.dev`. You can buy the domain in Cloudflare (Domain Registration) and attach it under the project's **Custom domains** tab.
+Each push to `main` redeploys. The site goes live at `richard-zeinoun.<your-subdomain>.workers.dev`. You can buy the domain in Cloudflare (Domain Registration) and attach it under the Worker's **Settings → Domains & Routes**.
 
 **Once the domain is live:** canonical links, language alternates, the sitemap and social preview images still point to `richard-zeinoun.mario-koubayati.chatgpt.site`. Change `BASE` at the top of `website/build.py` (it also regenerates `robots.txt` and `sitemap.xml`) and rebuild, or search engines will keep sending people to the old address.
 
