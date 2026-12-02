@@ -1,4 +1,34 @@
-# Richard Zeinoun — exact website export
+# Richard Zeinoun — website
+
+## Changes since the original snapshot
+
+The first commit in this repository is the untouched export of published version 9. Since then:
+
+- **Menu** synced to the owner's corrected menu PDF (December 2026): every price, plus added and removed items (87 items per language). Data lives in `categories` in `website/build.py`.
+- **Opening hours**: Tuesday–Sunday, 10 am–10 pm; closed Monday (footer, contact page, FAQ, homepage).
+- **Menu images** (`assets/menu-1.png`, `menu-2.png`) are now the two PDF pages. The PDF's bottom bar ("Daily, incl. Sunday") was cropped off because the hours changed.
+- `SHA256SUMS.txt` now records the current files, so `verify_export.py` checks this version.
+
+To change the menu or text: edit `website/build.py` / `homepage.py`, then run `python3 build.py` inside `website/` (delete the `__pycache__` folder afterwards) and refresh the checksums.
+
+## Free hosting (Cloudflare Pages)
+
+Cloudflare Pages is free, allows commercial sites, and has no bandwidth cap. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, pick this repository, then set:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | *(leave empty)* |
+| Build output directory | `website/dist` |
+
+Each push to `main` redeploys. The site goes live at `<project>.pages.dev`. You can buy the domain in Cloudflare (Domain Registration) and attach it under the project's **Custom domains** tab.
+
+**Once the domain is live:** canonical links, language alternates, the sitemap and social preview images still point to `richard-zeinoun.mario-koubayati.chatgpt.site`. Change `BASE` at the top of `website/build.py` (it also regenerates `robots.txt` and `sitemap.xml`) and rebuild, or search engines will keep sending people to the old address.
+
+---
+
+# Original export notes
 
 This folder contains all 56 tracked files from the source commit used for published version 9. The original files in `website/` are unchanged. `website/dist/` contains all eight English and Arabic pages, styles, scripts and 36 media assets. The ready-to-serve public folder has 49 files.
 
