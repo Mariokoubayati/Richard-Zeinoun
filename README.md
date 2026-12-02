@@ -1,4 +1,34 @@
-# Richard Zeinoun — exact website export
+# Richard Zeinoun — website
+
+## Changes since the original snapshot
+
+The first commit in this repository is the untouched export of published version 9. Since then:
+
+- **Menu** synced to the owner's corrected menu PDF (December 2026): every price, plus added and removed items (87 items per language). Data lives in `categories` in `website/build.py`.
+- **Opening hours**: Tuesday–Sunday, 10 am–10 pm; closed Monday (footer, contact page, FAQ, homepage).
+- **Menu images** (`assets/menu-1.png`, `menu-2.png`) are now the two full pages of the corrected menu PDF, including its footer (Tue–Sun 10 AM–10 PM · Monday closed).
+- `SHA256SUMS.txt` now records the current files, so `verify_export.py` checks this version.
+
+To change the menu or text: edit `website/build.py` / `homepage.py`, then run `python3 build.py` inside `website/` (delete the `__pycache__` folder afterwards) and refresh the checksums.
+
+## Free hosting (Cloudflare)
+
+Cloudflare's free plan allows commercial sites and has no bandwidth cap. `wrangler.jsonc` tells Cloudflare to serve `website/dist` as-is.
+
+In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, pick this repository, then set:
+
+| Setting | Value |
+| --- | --- |
+| Build command | *(leave empty)* |
+| Deploy command | `npx wrangler deploy` (the default) |
+
+Each push to `main` redeploys. The site goes live at `richard-zeinoun.<your-subdomain>.workers.dev`. You can buy the domain in Cloudflare (Domain Registration) and attach it under the Worker's **Settings → Domains & Routes**.
+
+**Once the domain is live:** canonical links, language alternates, the sitemap and social preview images still point to `richard-zeinoun.mario-koubayati.chatgpt.site`. Change `BASE` at the top of `website/build.py` (it also regenerates `robots.txt` and `sitemap.xml`) and rebuild, or search engines will keep sending people to the old address.
+
+---
+
+# Original export notes
 
 This folder contains all 56 tracked files from the source commit used for published version 9. The original files in `website/` are unchanged. `website/dist/` contains all eight English and Arabic pages, styles, scripts and 36 media assets. The ready-to-serve public folder has 49 files.
 
