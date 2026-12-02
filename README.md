@@ -6,7 +6,7 @@ The first commit in this repository is the untouched export of published version
 
 - **Menu** synced to the owner's corrected menu PDF (December 2026): every price, plus added and removed items (87 items per language). Data lives in `categories` in `website/build.py`.
 - **Opening hours**: Tuesday–Sunday, 10 am–10 pm; closed Monday (footer, contact page, FAQ, homepage).
-- **Menu images** (`assets/menu-1.png`, `menu-2.png`) are now the two PDF pages. The PDF's bottom bar ("Daily, incl. Sunday") was cropped off because the hours changed.
+- **Menu images** (`assets/menu-1.png`, `menu-2.png`) are now the two full pages of the corrected menu PDF, including its footer (Tue–Sun 10 AM–10 PM · Monday closed).
 - `SHA256SUMS.txt` now records the current files, so `verify_export.py` checks this version.
 
 To change the menu or text: edit `website/build.py` / `homepage.py`, then run `python3 build.py` inside `website/` (delete the `__pycache__` folder afterwards) and refresh the checksums.
